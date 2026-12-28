@@ -424,7 +424,7 @@ def build_house(m):
             add_box(o, panel, *span(ax, a0 + fw, a1 - fw, mid_t - 25, mid_t + 25, 0, head - fw))
             continue
         add_box(o, fr, *span(ax, a0 + fw, a1 - fw, lo, hi, sill, sill + fw))
-        if a1 - a0 > 1100:  # two sashes
+        if a1 - a0 > 1100 and name != "Window_Living_2":  # two sashes
             c = (a0 + a1) / 2
             add_box(o, fr, *span(ax, c - fw / 2, c + fw / 2, lo, hi, sill + fw, head - fw))
         add_box(o, "Glass", *span(ax, a0 + fw, a1 - fw, mid_t - 6, mid_t + 6, sill + fw, head - fw))
