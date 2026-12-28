@@ -43,7 +43,8 @@
     <option value="dark">02 · Charcoal & grasses</option>
     <option value="natural">03 · Limestone garden</option>
     <option value="stone">04 · Stone courtyard</option>
-    <option value="graphite" selected>05 · Graphite & timber</option>
+    <option value="graphite">05 · Graphite & timber</option>
+    <option value="portal" selected>06 · White frame & timber</option>
     <option value="base">Existing base model</option>
   </select>
   <div id="design-description" class="hint" aria-live="polite"></div>
@@ -53,6 +54,7 @@
   <button data-view="street">Street</button>
   <button data-view="driveway">Driveway</button>
   <button data-view="backyard">Back yard</button>
+  <button id="btn-look" aria-pressed="false">Look around</button>
   <h2>Layers</h2>
   <div id="layers"></div>
   <label><input type="checkbox" id="opt-labels"> Room labels</label>
@@ -67,7 +69,7 @@
   <button id="btn-measure">Measure</button>
   <button id="btn-clear">Clear</button>
   <button id="btn-screenshot">Screenshot</button>
-  <div class="hint">Drag: rotate · Right-drag: pan · Wheel: zoom · Untick “Roof” to look inside.</div>
+  <div class="hint">Orbit: drag to rotate, right-drag to pan, wheel to zoom. Look around: drag to look, wheel to move. Untick “Roof” to look inside.</div>
 </div>
 <div id="info">Click on the model to see coordinates</div>
 <!--DATA-->

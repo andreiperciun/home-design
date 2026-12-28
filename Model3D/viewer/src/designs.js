@@ -30,6 +30,11 @@ const DESIGNS = {
     exterior: 0x8c8f8e, paving: 0xc3c2bd, fence: 0xb9bab7,
     metal: 0x252928, entrance: 0x78523a,
   },
+  portal: {
+    description: 'Warm white frames, a dark entrance and vertical timber; stepping stones and lush planting without a pool.',
+    exterior: 0xeee9df, paving: 0xd1c9ba, fence: 0xe0dacf,
+    metal: 0x252928, entrance: 0x302d29,
+  },
 };
 
 function material(color, roughness = 0.9) {
@@ -69,6 +74,64 @@ function tree(group, foliage, trunk, x, y, scale = 1) {
   crown.receiveShadow = true;
   crown.name = 'Concept tree';
   group.add(crown);
+}
+
+function createPortalConcept(layers) {
+  const facade = new THREE.Group();
+  const roof = new THREE.Group();
+  const garden = new THREE.Group();
+  facade.name = 'Concept facade';
+  roof.name = 'Concept soffit';
+  garden.name = 'Concept garden';
+  layers.House_Structure.add(facade);
+  layers.House_Roof.add(roof);
+  layers.Site_Planting.add(garden);
+
+  const white = material(0xeee9df);
+  const stone = material(0x504b45);
+  const wood = material(0xb27a4b);
+  const grass = material(0x788f4c);
+  const gravel = material(0x8d8578);
+  const paving = material(0xd8d0c0);
+  const foliage = material(0x536d3d);
+  const leaves = material(0x71884d);
+  const trunk = material(0x665342);
+  const light = new THREE.MeshBasicMaterial({ color: 0xffdba0 });
+
+  // Frames and accents sit on solid wall and above the existing openings.
+  box(facade, stone, -0.04, 0.35, 0, -0.02, 3.60, 2.84, 'Timber screen backing');
+  for (let y = 0.40; y < 3.55; y += 0.13) {
+    box(facade, wood, -0.075, y, 0.06, -0.04, Math.min(y + 0.09, 3.55), 2.84, 'Vertical timber screen');
+  }
+  box(facade, stone, 1.253, 8.08, 0, 1.273, 9.876, 3.34, 'Dark entrance accent');
+  box(facade, stone, 1.31, 14.169, 0, 4.40, 14.189, 3.34, 'Dark driveway accent');
+  for (const [y0, y1] of [[0.04, 0.28], [5.86, 6.12]]) {
+    box(facade, white, -0.10, y0, 0, -0.02, y1, 2.84, 'White facade frame');
+  }
+  box(roof, white, -0.10, 0.04, 2.84, -0.02, 6.12, 3.08, 'White facade frame');
+  box(roof, white, 1.18, 8.08, 3.34, 1.26, 14.14, 3.58, 'White entrance frame');
+  box(facade, white, 1.18, 13.90, 0, 1.26, 14.14, 3.34, 'White entrance frame');
+  box(roof, white, 0.03, 6.46, 2.59, 1.25, 8.03, 2.60, 'Entrance soffit');
+  for (const y of [6.68, 7.24, 7.80]) {
+    box(roof, light, 0.60, y, 2.575, 0.70, y + 0.10, 2.59, 'Concept soffit light');
+  }
+
+  box(garden, grass, -4.62, -1.0, -0.30, -0.81, 6.38, -0.275, 'Front lawn');
+  box(garden, grass, 13.75, -1.45, -0.30, 24.35, 6.50, -0.275, 'Rear lawn');
+  box(garden, grass, 19.90, 8.40, -0.30, 24.20, 14.50, -0.275, 'Back garden lawn');
+  box(garden, gravel, -4.62, 8.02, -0.28, -0.82, 8.88, -0.265, 'Entrance planting bed');
+  box(garden, gravel, 14.05, -1.43, -0.275, 24.30, -0.72, -0.255, 'Rear planting border');
+  box(garden, gravel, 7.10, 15.26, -0.30, 18.45, 16.54, -0.275, 'Driveway planting border');
+  for (let x = -4.30; x < -1.0; x += 0.82) {
+    box(garden, paving, x, 4.85, -0.275, x + 0.55, 6.15, -0.245, 'Concept stepping stone');
+    shrub(garden, foliage, x + 0.26, 8.45, 0.30, 0.45);
+  }
+  for (let x = 14.6; x < 24.2; x += 1.0) shrub(garden, foliage, x, -1.06, 0.25, 0.35);
+  for (let x = 7.8; x < 18.4; x += 1.3) shrub(garden, foliage, x, 15.88, 0.35, 0.50);
+  tree(garden, leaves, trunk, -2.65, 1.5, 0.85);
+  tree(garden, leaves, trunk, 21.3, 3.3, 1.05);
+  tree(garden, leaves, trunk, 22.0, 11.2, 0.8);
+  return [facade, roof, garden];
 }
 
 function stonePanel(group, mat, joint, axis, plane, a0, a1, h0, h1, outward, name, panelWidth = 1.2, panelHeight = 0.6) {
@@ -283,7 +346,8 @@ export function createDesigns(model, layers) {
     }
   });
   const concepts = Object.fromEntries(Object.entries(DESIGNS).map(([id, design]) =>
-    [id, id === 'stone' || id === 'graphite' ? createStoneConcept(layers, id === 'graphite') : createConcept(layers, design)]));
+    [id, id === 'portal' ? createPortalConcept(layers) :
+      id === 'stone' || id === 'graphite' ? createStoneConcept(layers, id === 'graphite') : createConcept(layers, design)]));
 
   function apply(id) {
     const design = DESIGNS[id];

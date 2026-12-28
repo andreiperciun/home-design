@@ -42,7 +42,7 @@ scene.fog = new THREE.Fog(0xbfd4e6, 80, 220);
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.maxPolarAngle = Math.PI * 0.495;
+controls.maxPolarAngle = Math.PI - 0.01;
 
 scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x8f8a80, 1.5));
 const sun = new THREE.DirectionalLight(0xfff3e0, 2.6);
@@ -237,11 +237,71 @@ function clearMeasure() {
 }
 
 let downAt = null;
-renderer.domElement.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
-renderer.domElement.addEventListener('pointerup', (e) => {
-  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
-  pick(e);
+let lookPointer = null;
+let looking = false;
+const lookBtn = document.getElementById('btn-look');
+
+lookBtn.addEventListener('click', () => {
+  looking = !looking;
+  if (looking) {
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = true;
+  }
+  controls.enabled = !looking;
+  lookPointer = null;
+  downAt = null;
+  lookBtn.classList.toggle('active', looking);
+  lookBtn.setAttribute('aria-pressed', String(looking));
+  renderer.domElement.style.cursor = looking ? 'grab' : '';
 });
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || !e.isPrimary) return;
+  downAt = [e.clientX, e.clientY];
+  if (looking) {
+    lookPointer = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    renderer.domElement.setPointerCapture(e.pointerId);
+    renderer.domElement.style.cursor = 'grabbing';
+  }
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (!looking || !lookPointer || e.pointerId !== lookPointer.id) return;
+  const dx = e.clientX - lookPointer.x;
+  const dy = e.clientY - lookPointer.y;
+  lookPointer.x = e.clientX;
+  lookPointer.y = e.clientY;
+  if (Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) lookPointer.moved = true;
+  const direction = controls.target.clone().sub(camera.position);
+  const spherical = new THREE.Spherical().setFromVector3(direction);
+  spherical.theta -= dx * 0.005;
+  spherical.phi = THREE.MathUtils.clamp(spherical.phi + dy * 0.005, 0.01, Math.PI - 0.01);
+  controls.target.copy(camera.position).add(new THREE.Vector3().setFromSpherical(spherical));
+  camera.lookAt(controls.target);
+});
+renderer.domElement.addEventListener('pointerup', (e) => {
+  const moved = lookPointer?.moved;
+  if (lookPointer?.id === e.pointerId) {
+    lookPointer = null;
+    renderer.domElement.style.cursor = looking ? 'grab' : '';
+  }
+  if (downAt && !moved && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) <= 4) pick(e);
+  downAt = null;
+});
+renderer.domElement.addEventListener('pointercancel', () => {
+  lookPointer = null;
+  downAt = null;
+  renderer.domElement.style.cursor = looking ? 'grab' : '';
+});
+renderer.domElement.addEventListener('wheel', (e) => {
+  if (!looking) return;
+  e.preventDefault();
+  const delta = e.deltaY * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1);
+  const distance = THREE.MathUtils.clamp(-delta * 0.003, -3, 3);
+  const movement = camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(distance);
+  camera.position.add(movement);
+  controls.target.add(movement);
+}, { passive: false });
 
 function pick(e) {
   if (!model) return;
@@ -302,7 +362,7 @@ window.addEventListener('resize', () => {
 });
 
 renderer.setAnimationLoop(() => {
-  controls.update();
+  if (controls.enabled) controls.update();
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
 });
