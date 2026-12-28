@@ -1,0 +1,258 @@
+{
+ "rooms": [
+  {
+   "nr": 1,
+   "name": "Antreu",
+   "name_en": "Entrance",
+   "area_m2": 8.6,
+   "ceiling_m": 2.55,
+   "center": [
+    3.434,
+    1.2,
+    -7.698
+   ],
+   "interior_mm": [
+    1585,
+    6581,
+    5283,
+    8815
+   ]
+  },
+  {
+   "nr": 2,
+   "name": "Hol",
+   "name_en": "Hall",
+   "area_m2": 12.0,
+   "ceiling_m": 2.55,
+   "center": [
+    6.572,
+    1.2,
+    -5.473
+   ],
+   "interior_mm": [
+    5532,
+    2892,
+    7612,
+    8054
+   ]
+  },
+  {
+   "nr": 3,
+   "name": "Living cu bucătărie și sufragerie",
+   "name_en": "Living + kitchen + dining",
+   "area_m2": 44.1,
+   "ceiling_m": 3.04,
+   "center": [
+    9.507,
+    1.2,
+    -11.095
+   ],
+   "interior_mm": [
+    5532,
+    8326,
+    13482,
+    13864
+   ]
+  },
+  {
+   "nr": 4,
+   "name": "Birou",
+   "name_en": "Office",
+   "area_m2": 11.3,
+   "ceiling_m": 2.8,
+   "center": [
+    3.434,
+    1.2,
+    -10.4995
+   ],
+   "interior_mm": [
+    1585,
+    8975,
+    5283,
+    12024
+   ]
+  },
+  {
+   "nr": 5,
+   "name": "Cameră tehnică",
+   "name_en": "Technical room",
+   "area_m2": 6.53,
+   "ceiling_m": 2.8,
+   "center": [
+    3.434,
+    1.2,
+    -13.045
+   ],
+   "interior_mm": [
+    1585,
+    12226,
+    5283,
+    13864
+   ]
+  },
+  {
+   "nr": 6,
+   "name": "Cameră pentru băiat",
+   "name_en": "Boy's room",
+   "area_m2": 17.32,
+   "ceiling_m": 2.55,
+   "center": [
+    10.104,
+    1.2,
+    -6.187
+   ],
+   "interior_mm": [
+    7787,
+    4320,
+    12421,
+    8054
+   ]
+  },
+  {
+   "nr": 7,
+   "name": "Cameră pentru fată",
+   "name_en": "Girl's room",
+   "area_m2": 17.84,
+   "ceiling_m": 2.55,
+   "center": [
+    10.104,
+    1.2,
+    -2.2295
+   ],
+   "interior_mm": [
+    7787,
+    302,
+    12421,
+    4157
+   ]
+  },
+  {
+   "nr": 8,
+   "name": "Baie comună",
+   "name_en": "Shared bathroom",
+   "area_m2": 4.86,
+   "ceiling_m": 2.535,
+   "center": [
+    6.572,
+    1.2,
+    -1.496
+   ],
+   "interior_mm": [
+    5532,
+    302,
+    7612,
+    2690
+   ]
+  },
+  {
+   "nr": 9,
+   "name": "Dormitor matrimonial",
+   "name_en": "Master bedroom",
+   "area_m2": 15.88,
+   "ceiling_m": 2.55,
+   "center": [
+    2.791,
+    1.2,
+    -4.661
+   ],
+   "interior_mm": [
+    299,
+    3182,
+    5283,
+    6140
+   ]
+  },
+  {
+   "nr": 10,
+   "name": "Dressing matrimonial",
+   "name_en": "Master dressing",
+   "area_m2": 6.58,
+   "ceiling_m": 2.55,
+   "center": [
+    4.0965,
+    1.2,
+    -1.674
+   ],
+   "interior_mm": [
+    2910,
+    302,
+    5283,
+    3046
+   ]
+  },
+  {
+   "nr": 11,
+   "name": "Baie matrimonială",
+   "name_en": "Master bathroom",
+   "area_m2": 6.7,
+   "ceiling_m": 2.55,
+   "center": [
+    1.5185,
+    1.2,
+    -1.674
+   ],
+   "interior_mm": [
+    299,
+    302,
+    2738,
+    3046
+   ]
+  },
+  {
+   "nr": 12,
+   "name": "Terasă acoperită",
+   "name_en": "Covered terrace",
+   "area_m2": 18.23,
+   "ceiling_m": 2.75,
+   "center": [
+    16.097,
+    1.2,
+    -10.113
+   ],
+   "interior_mm": [
+    13823,
+    8261,
+    18371,
+    11965
+   ]
+  },
+  {
+   "nr": 13,
+   "name": "Depozit",
+   "name_en": "Storage",
+   "area_m2": 7.95,
+   "ceiling_m": 2.8,
+   "center": [
+    16.097,
+    1.2,
+    -13.014
+   ],
+   "interior_mm": [
+    13823,
+    12164,
+    18371,
+    13864
+   ]
+  }
+ ],
+ "plot_mm": [
+  -5000,
+  -2600,
+  24640,
+  16844
+ ],
+ "north_gltf": [
+  -0.866,
+  0,
+  -0.5
+ ],
+ "levels_m": {
+  "floor": 0,
+  "paving": -0.15,
+  "ground": -0.3,
+  "low_roof": 3.05,
+  "low_parapet": 3.8,
+  "tall_roof": 3.55,
+  "tall_parapet": 4.3
+ }
+}

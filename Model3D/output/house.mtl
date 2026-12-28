@@ -1,0 +1,152 @@
+newmtl Plaster_Exterior
+Kd 0.530 0.520 0.500
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1.00
+illum 2
+
+newmtl Plaster_Interior
+Kd 0.900 0.880 0.840
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1.00
+illum 2
+
+newmtl Floor_Interior
+Kd 0.720 0.700 0.660
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 40
+d 1.00
+illum 2
+
+newmtl Concrete_Floor
+Kd 0.660 0.650 0.620
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1.00
+illum 2
+
+newmtl Roof_Membrane
+Kd 0.300 0.310 0.320
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 40
+d 1.00
+illum 2
+
+newmtl Metal_Anthracite
+Kd 0.170 0.180 0.190
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 110
+d 1.00
+illum 2
+
+newmtl Window_Frame
+Kd 0.170 0.180 0.190
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 100
+d 1.00
+illum 2
+
+newmtl Glass
+Kd 0.550 0.660 0.720
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 190
+d 0.30
+illum 2
+
+newmtl Door_Wood_Orange
+Kd 0.800 0.470 0.170
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 80
+d 1.00
+illum 2
+
+newmtl Door_Wood
+Kd 0.520 0.340 0.200
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 60
+d 1.00
+illum 2
+
+newmtl Door_Anthracite
+Kd 0.200 0.210 0.220
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 100
+d 1.00
+illum 2
+
+newmtl Paving_Concrete
+Kd 0.700 0.690 0.660
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1.00
+illum 2
+
+newmtl Ground_Soil
+Kd 0.450 0.390 0.300
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 1
+d 1.00
+illum 2
+
+newmtl Concrete_Pillar
+Kd 0.620 0.610 0.580
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1.00
+illum 2
+
+newmtl Fence_Block
+Kd 0.740 0.710 0.640
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 10
+d 1.00
+illum 2
+
+newmtl Helper_Red
+Kd 0.800 0.100 0.100
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 80
+d 1.00
+illum 2
+
+newmtl Planting_Soil
+Kd 0.330 0.250 0.170
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 1
+d 1.00
+illum 2
+
+newmtl Grass_Verge
+Kd 0.380 0.470 0.270
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 1
+d 1.00
+illum 2
+
+newmtl Asphalt
+Kd 0.330 0.330 0.340
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 10
+d 1.00
+illum 2
+

@@ -1,0 +1,15 @@
+{
+  "name": "house-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "model": "python3 ../generate_house.py",
+    "build": "npm run model && node build.mjs",
+    "validate": "node validate.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "three": "^0.188.0"
+  }
+}
