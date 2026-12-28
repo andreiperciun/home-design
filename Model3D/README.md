@@ -15,10 +15,16 @@ Units are **metres, Y-up**. The origin is the street-side outer corner of the be
 
 ## Viewer
 
+- **Design concept** switches between five façade and garden proposals or the original base model, without changing the model files. The warm, stone and graphite courtyards include a conceptual compact pool; the other two use that area for a gravel garden or lawn.
+- **Stone courtyard** adapts the selected inspiration photos' pale jointed stone panels, dark oxidised-stone accents, black roof edging, pale paving, lawn, grasses and pool to the existing house and openings.
+- **Graphite & timber** adapts the selected references' vertically proportioned grey panels, fluted details, dark metal trim and warm timber accents to the existing house. Its garden retains the stone courtyard layout for comparison.
+- The proposals interpret the white volumes, dark stone, timber soffits, lawns and pool in `Rendered photos`, together with the large-format stone, vertical timber battens, narrow planting beds and ornamental landscaping in `Inspiration`. Materials and plants are illustrative, not product or species selections.
 - Preset views: overview, top (plan), street, driveway and back yard.
 - Layer toggles: walls/floors, roof, windows/doors, ground, paving, fences, north arrow, street. Hide **Roof** to see the interior.
 - Room labels, a 1 m grid, and sun direction/elevation sliders, oriented to true north from the site plan.
 - Tools: **Measure** (click two points), click to read coordinates, and a PNG screenshot.
+
+Concept geometry is visible only in the interactive viewer, not in the GLB/OBJ exports. Landscaping and pool are schematic overlays, not construction drawings: verify site dimensions, levels, drainage, utilities, access and pool feasibility before building. Layer toggles also control their corresponding concept elements.
 
 ## Objects in the GLB (top-level groups)
 

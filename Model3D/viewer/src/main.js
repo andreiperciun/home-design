@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { createDesigns } from './designs.js';
 
 // Injected by build.mjs
 const GLB_BASE64 = window.HOUSE_GLB;
@@ -13,7 +14,7 @@ const LAYER_LABELS = {
   House_Openings: 'Windows & doors',
   Site_Ground: 'Ground',
   Site_Paving: 'Paving & walkways',
-  Site_Planting: 'Planting beds',
+  Site_Planting: 'Planting beds & garden',
   Site_Boundary: 'Fences, pillars & gates',
   Site_Helpers: 'North arrow',
   Site_Context: 'Street (context)',
@@ -100,6 +101,13 @@ new GLTFLoader().parse(base64ToArrayBuffer(GLB_BASE64), '', (gltf) => {
   scene.add(model);
   const root = model.getObjectByName('House_Voievozilor3');
   for (const child of root.children) layers[child.name] = child;
+  const designs = createDesigns(model, layers);
+  const designSelect = document.getElementById('design');
+  const applyDesign = () => {
+    document.getElementById('design-description').textContent = designs.apply(designSelect.value);
+  };
+  designSelect.addEventListener('change', applyDesign);
+  applyDesign();
   buildLayerUI();
   buildRoomLabels();
   setView('overview');
@@ -159,8 +167,8 @@ function planToWorld(X, Y, Z) {
 const VIEWS = {
   overview: { pos: planToWorld(-14, -14, 22), target: planToWorld(9, 7, 0) },
   street: { pos: planToWorld(-13, 2.5, 2.2), target: planToWorld(3, 8, 1.8) },
-  backyard: { pos: planToWorld(24, -1.5, 1.7), target: planToWorld(12, 8, 1.6) },
-  driveway: { pos: planToWorld(-4.5, 15.5, 1.7), target: planToWorld(6, 12, 1.8) },
+  backyard: { pos: planToWorld(34, -2, 11), target: planToWorld(19, 7.5, 0.6) },
+  driveway: { pos: planToWorld(6, 30, 8), target: planToWorld(7, 14, 1.8) },
   top: { pos: planToWorld(9.78, 7.1, 50), target: planToWorld(9.8, 7.1, 0) },
 };
 

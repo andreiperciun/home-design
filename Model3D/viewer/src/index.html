@@ -16,6 +16,7 @@
   #panel label { display: block; cursor: pointer; }
   #panel button { margin: 2px 2px 2px 0; padding: 4px 8px; border: 1px solid #aaa; border-radius: 4px; background: #f4f4f4; cursor: pointer; }
   #panel button.active { background: #ff2d55; color: #fff; border-color: #ff2d55; }
+  #design { width: 100%; padding: 5px; }
   #toggle-panel { float: right; }
   input[type=range] { width: 100%; }
   .row { display: flex; justify-content: space-between; }
@@ -35,6 +36,17 @@
 <div id="panel">
   <button id="toggle-panel" title="Collapse / expand">☰</button>
   <h1>House · str. Voievozilor 3</h1>
+  <h2>Design concept</h2>
+  <label for="design">Façade & garden</label>
+  <select id="design">
+    <option value="warm">01 · Warm courtyard + pool</option>
+    <option value="dark">02 · Charcoal & grasses</option>
+    <option value="natural">03 · Limestone garden</option>
+    <option value="stone">04 · Stone courtyard</option>
+    <option value="graphite" selected>05 · Graphite & timber</option>
+    <option value="base">Existing base model</option>
+  </select>
+  <div id="design-description" class="hint" aria-live="polite"></div>
   <h2>Views</h2>
   <button data-view="overview">Overview</button>
   <button data-view="top">Top (plan)</button>
