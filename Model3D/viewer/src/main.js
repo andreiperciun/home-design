@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { createDesigns } from './designs.js';
+import { createGarden } from './garden.js';
 
 // Injected by build.mjs
 const GLB_BASE64 = window.HOUSE_GLB;
@@ -101,6 +102,7 @@ new GLTFLoader().parse(base64ToArrayBuffer(GLB_BASE64), '', (gltf) => {
   scene.add(model);
   const root = model.getObjectByName('House_Voievozilor3');
   for (const child of root.children) layers[child.name] = child;
+  createGarden(layers);
   const designs = createDesigns(model, layers);
   const designSelect = document.getElementById('design');
   const applyDesign = () => {

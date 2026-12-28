@@ -15,18 +15,19 @@ Units are **metres, Y-up**. The origin is the street-side outer corner of the be
 
 ## Viewer
 
-- **Design concept** switches between six façade and garden proposals or the original base model, without changing the model files. The warm, stone and graphite courtyards include a conceptual compact pool; the other three use that area for a gravel garden or lawn.
-- **Stone courtyard** adapts the selected inspiration photos' pale jointed stone panels, dark oxidised-stone accents, black roof edging, pale paving, lawn, grasses and pool to the existing house and openings.
-- **Graphite & timber** adapts the selected references' vertically proportioned grey panels, fluted details, dark metal trim and warm timber accents to the existing house. Its garden retains the stone courtyard layout for comparison.
-- **White frame & timber** adapts the reference's white framing, dark entrance, vertical timber screen, soffit lighting and lawn stepping stones to the existing single-storey house. The lights and planting are illustrative.
-- The proposals interpret the white volumes, dark stone, timber soffits, lawns and pool in `Rendered photos`, together with the large-format stone, vertical timber battens, narrow planting beds and ornamental landscaping in `Inspiration`. Materials and plants are illustrative, not product or species selections.
+- **Design concept** switches between six façade proposals or the original base model, without changing the model files. Every option shows the same project garden.
+- **Stone panels** adapts the selected inspiration photos' pale jointed stone panels, dark oxidised-stone accents and black roof edging to the existing house and openings.
+- **Graphite & timber** adapts the selected references' vertically proportioned grey panels, fluted details, dark metal trim and warm timber accents to the existing house.
+- **White frame & timber** adapts the reference's white framing, dark entrance, vertical timber screen and soffit lighting to the existing single-storey house. The lights are illustrative.
+- The proposals interpret the white volumes, dark stone and timber soffits in `Rendered photos`, together with the large-format stone and vertical timber battens in `Inspiration`. Materials are illustrative, not product selections.
+- **Project garden**: lawns (the green zones on `Garden/ANA.pdf`), planting beds, trees and the kitchen garden with its greenhouse. Species and placing follow the renders in `Garden/`. This overlay is not in the GLB/OBJ exports.
 - Preset views: overview, top (plan), street, driveway and back yard.
 - **Look around** lets you drag to look up or down from the current camera position and use the wheel to move forward or backward. Turn it off to return to orbit, pan and zoom controls.
 - Layer toggles: walls/floors, roof, windows/doors, ground, paving, fences, north arrow, street. Hide **Roof** to see the interior.
 - Room labels, a 1 m grid, and sun direction/elevation sliders, oriented to true north from the site plan.
 - Tools: **Measure** (click two points), click to read coordinates, and a PNG screenshot.
 
-Concept geometry is visible only in the interactive viewer, not in the GLB/OBJ exports. Landscaping and pool are schematic overlays, not construction drawings: verify site dimensions, levels, drainage, utilities, access and pool feasibility before building. Layer toggles also control their corresponding concept elements.
+Concept geometry and the project garden are visible only in the interactive viewer, not in the GLB/OBJ exports. The garden is a schematic overlay, not a construction drawing: verify site dimensions, levels, drainage, utilities and access before building. Layer toggles also control their corresponding concept elements.
 
 ## Objects in the GLB (top-level groups)
 
@@ -63,5 +64,5 @@ The original project's floor layout is **not** used; the house was built differe
 - **Pedestrian-gate canopy and front yard** (entrance walkway, gate steps, the L-shaped planting bed, the front garden, street-fence pillar spacing): sizes estimated from the photos. They are set as constants (`FENCE_PILLARS`, `FENCE_GATES`, `WALK_Y0/Y1`, `PLANTING_BEDS`, `PAVING_RECTS`) in the generator.
 - **Paving**: modelled as rectangles; the real slab outlines have some diagonal edges.
 - **Exterior wall thickness**: as drawn in the survey (≈300 mm), so the façade may sit a few cm inside the true finished line.
-- **Left out on purpose**: cars, rubbish, ladder, pallets/scaffolding, tarp fence covers, string lights, down-pipes, electrical box, AC unit, cables and gas pipes, trees and vegetation.
+- **Left out on purpose**: cars, rubbish, ladder, pallets/scaffolding, tarp fence covers, string lights, down-pipes, electrical box, AC unit, cables and gas pipes. Trees and garden planting are a viewer overlay, not part of the exported model.
 - **Interior**: walls only. Interior doors are empty openings; there is no furniture.
