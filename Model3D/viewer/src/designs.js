@@ -3,40 +3,62 @@ import * as THREE from 'three';
 // Coordinates are in the survey plan: X along the plot, Y across it, height above floor.
 const DESIGNS = {
   warm: {
-    description: 'Warm white render, charcoal stone and timber, with the project garden.',
+    description: 'Warm white render, charcoal stone and timber, anthracite window frames, with the project garden.',
     exterior: 0xe7e2d7, paving: 0xc9c4b8, fence: 0xd8d3c8,
     accent: 0x484744, wood: 0x9a6b45, slats: true,
   },
   dark: {
-    description: 'Charcoal mineral cladding and warm timber, with the project garden.',
+    description: 'Charcoal mineral cladding and warm timber, anthracite window frames, with the project garden.',
     exterior: 0xaaa79e, paving: 0xaaa9a4, fence: 0xb9b8b1,
     accent: 0x363b3d, wood: 0x93623c, slats: true,
   },
   natural: {
-    description: 'Pale limestone and muted bronze details, with the project garden.',
+    description: 'Pale limestone and muted bronze details, anthracite window frames, with the project garden.',
     exterior: 0xe3ded0, paving: 0xd2c7b5, fence: 0xd6d0c0,
     accent: 0xb3a38b, wood: 0x71624f, slats: false,
   },
   stone: {
-    description: 'Light stone panels, dark oxidised-stone accents and black roof edging, with the project garden.',
+    description: 'Light stone panels, dark oxidised-stone accents, black roof edging and anthracite window frames, with the project garden.',
     exterior: 0xe5e0d1, paving: 0xd3cabb, fence: 0xdcd8cd,
     metal: 0x252928, entrance: 0x302a27,
   },
   graphite: {
-    description: 'Graphite stone panels, fluted details, black accents and vertical timber, with the project garden.',
+    description: 'Graphite stone panels, fluted details, black accents, vertical timber and anthracite window frames, with the project garden.',
     exterior: 0x8c8f8e, paving: 0xc3c2bd, fence: 0xb9bab7,
     metal: 0x252928, entrance: 0x78523a,
   },
   portal: {
-    description: 'Warm white frames, a dark entrance and vertical timber, with the project garden.',
+    description: 'Warm white frames, a dark entrance, vertical timber and anthracite window frames, with the project garden.',
     exterior: 0xeee9df, paving: 0xd1c9ba, fence: 0xe0dacf,
     metal: 0x252928, entrance: 0x302d29,
   },
 };
 
-function material(color, roughness = 0.9) {
-  return new THREE.MeshStandardMaterial({ color, roughness });
+function material(color, roughness = 0.9, metalness = 0) {
+  return new THREE.MeshStandardMaterial({ color, roughness, metalness });
 }
+
+// Glazed openings from the survey model. axis 'x': wall runs along X.
+const WINDOWS = [
+  ['x', 6.184, 7.082, 14.164, -1, 0.360, 2.710, false],
+  ['x', 8.584, 9.784, 14.164, -1, 0.360, 2.710, false],
+  ['y', 9.876, 10.774, 1.283, +1, 0.360, 2.310, false],
+  ['y', 3.780, 5.180, 0.000, +1, 0.360, 2.310, true],
+  ['x', 1.570, 2.270, 0.000, +1, 0.360, 2.310, false],
+  ['x', 6.732, 7.434, 0.000, +1, 0.360, 2.310, false],
+  ['y', 1.330, 3.171, 12.724, -1, 0.360, 2.310, true],
+  ['y', 5.191, 7.031, 12.724, -1, 0.360, 2.310, true],
+  ['y', 8.966, 9.864, 13.823, -1, 0.000, 2.200, false],
+];
+
+const FRAME_FACE = 0.075;
+const FRAME_PROJ = 0.05;
+const FRAME_BITE = 0.01;
+const FRAME_SETBACK = 0.12;
+const FRAME_DEPTH = 0.07;
+const INNER_W = 0.055;
+const LINING = 0.02;
+const FRAME_COLOR = 0x4a5564;
 
 function box(group, mat, x0, y0, h0, x1, y1, h1, name) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h1 - h0, y1 - y0), mat);
@@ -46,6 +68,61 @@ function box(group, mat, x0, y0, h0, x1, y1, h1, name) {
   mesh.receiveShadow = true;
   group.add(mesh);
   return mesh;
+}
+
+function spanBox(group, mat, axis, a0, a1, t0, t1, h0, h1, name) {
+  const lo = Math.min(t0, t1);
+  const hi = Math.max(t0, t1);
+  if (axis === 'x') box(group, mat, a0, lo, h0, a1, hi, h1, name);
+  else box(group, mat, lo, a0, h0, hi, a1, h1, name);
+}
+
+function addWindowSurround(group, mat, axis, a0, a1, outer, inward, sill, head, mullion) {
+  const outward = -inward;
+  const face0 = outer + outward * FRAME_PROJ;
+  const face1 = outer + inward * FRAME_BITE;
+  const reveal1 = outer + inward * FRAME_SETBACK;
+  const sash1 = outer + inward * (FRAME_SETBACK + FRAME_DEPTH);
+  const left0 = a0 - FRAME_FACE;
+  const left1 = a0 + FRAME_BITE;
+  const right0 = a1 - FRAME_BITE;
+  const right1 = a1 + FRAME_FACE;
+  const bottom0 = Math.max(0, sill - FRAME_FACE);
+  const bottom1 = sill + FRAME_BITE;
+  const top0 = head - FRAME_BITE;
+  const top1 = head + FRAME_FACE;
+
+  spanBox(group, mat, axis, left0, left1, face0, face1, bottom0, top1, 'Window surround');
+  spanBox(group, mat, axis, right0, right1, face0, face1, bottom0, top1, 'Window surround');
+  spanBox(group, mat, axis, left1, right0, face0, face1, top0, top1, 'Window surround');
+  spanBox(group, mat, axis, left1, right0, face0, face1, bottom0, bottom1, 'Window surround');
+
+  const lining0 = outer + inward * 0.002;
+  spanBox(group, mat, axis, a0 + 0.002, a0 + LINING, lining0, reveal1, sill, head, 'Window reveal lining');
+  spanBox(group, mat, axis, a1 - LINING, a1 - 0.002, lining0, reveal1, sill, head, 'Window reveal lining');
+  spanBox(group, mat, axis, a0 + LINING, a1 - LINING, lining0, reveal1, head - LINING, head - 0.002, 'Window reveal lining');
+  if (sill > 0) {
+    spanBox(group, mat, axis, a0 + LINING, a1 - LINING, lining0, reveal1, sill, sill + 0.004, 'Window reveal lining');
+  }
+
+  spanBox(group, mat, axis, a0, a0 + INNER_W, reveal1, sash1, sill, head, 'Window sash');
+  spanBox(group, mat, axis, a1 - INNER_W, a1, reveal1, sash1, sill, head, 'Window sash');
+  spanBox(group, mat, axis, a0 + INNER_W, a1 - INNER_W, reveal1, sash1, head - INNER_W, head, 'Window sash');
+  spanBox(group, mat, axis, a0 + INNER_W, a1 - INNER_W, reveal1, sash1, sill, sill + INNER_W, 'Window sash');
+  if (mullion) {
+    const c = (a0 + a1) / 2;
+    spanBox(group, mat, axis, c - INNER_W / 2, c + INNER_W / 2, reveal1, sash1, sill + INNER_W, head - INNER_W, 'Window sash');
+  }
+}
+
+function createWindowFrames(layers) {
+  const group = new THREE.Group();
+  group.name = 'Concept window frames';
+  layers.House_Openings.add(group);
+  const frame = material(FRAME_COLOR, 0.48, 0.12);
+  for (const opening of WINDOWS) addWindowSurround(group, frame, ...opening);
+  group.visible = false;
+  return group;
 }
 
 function createPortalConcept(layers) {
@@ -237,6 +314,17 @@ export function createDesigns(model, layers) {
   const concepts = Object.fromEntries(Object.entries(DESIGNS).map(([id, design]) =>
     [id, id === 'portal' ? createPortalConcept(layers) :
       id === 'stone' || id === 'graphite' ? createStoneConcept(layers, id === 'graphite') : createConcept(layers, design)]));
+  const windowFrames = createWindowFrames(layers);
+  const hiddenWhenDesigned = [];
+  layers.House_Openings.traverse((node) => {
+    if (!node.isMesh) return;
+    const mat = node.material?.name;
+    const opening = node.parent?.name ?? '';
+    if (mat === 'Metal_Anthracite') hiddenWhenDesigned.push(node);
+    if (mat === 'Window_Frame' && (opening.startsWith('Window_') || opening === 'Door_Living_Terrace')) {
+      hiddenWhenDesigned.push(node);
+    }
+  });
 
   function apply(id) {
     const design = DESIGNS[id];
@@ -250,7 +338,7 @@ export function createDesigns(model, layers) {
         Concrete_Pillar: design.fence,
         Fence_Block: design.fence,
         Metal_Anthracite: design.metal,
-        Window_Frame: design.metal,
+        Window_Frame: FRAME_COLOR,
         Door_Wood_Orange: design.entrance,
       }[mat.name];
       if (color !== undefined) mat.color.setHex(color);
@@ -258,6 +346,8 @@ export function createDesigns(model, layers) {
     for (const [name, groups] of Object.entries(concepts)) {
       for (const group of groups) group.visible = name === id;
     }
+    windowFrames.visible = Boolean(design);
+    for (const node of hiddenWhenDesigned) node.visible = !design;
     return design?.description ?? 'Survey model with the project garden: lawns, borders, trees and the kitchen garden from the garden plan.';
   }
   return { apply };

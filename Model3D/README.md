@@ -16,10 +16,11 @@ Units are **metres, Y-up**. The origin is the street-side outer corner of the be
 ## Viewer
 
 - **Design concept** switches between six façade proposals or the original base model, without changing the model files. Every option shows the same project garden.
+- Every façade proposal uses anthracite window surrounds: a thick frame sitting proud of the wall, with a dark reveal. The frame colour follows the existing house windows in `Pictures/1024-576-max.jpg`.
 - **Stone panels** adapts the selected inspiration photos' pale jointed stone panels, dark oxidised-stone accents and black roof edging to the existing house and openings.
 - **Graphite & timber** adapts the selected references' vertically proportioned grey panels, fluted details, dark metal trim and warm timber accents to the existing house.
 - **White frame & timber** adapts the reference's white framing, dark entrance, vertical timber screen and soffit lighting to the existing single-storey house. The lights are illustrative.
-- The proposals interpret the white volumes, dark stone and timber soffits in `Rendered photos`, together with the large-format stone and vertical timber battens in `Inspiration`. Materials are illustrative, not product selections.
+- The proposals interpret the white volumes, dark stone and timber soffits in `Rendered photos`, together with the large-format stone and vertical timber battens in `Inspiration`. Window frames use the anthracite colour of the existing house windows. Materials are illustrative, not product selections.
 - **Project garden**: lawns (the green zones on `Garden/ANA.pdf`), planting beds, trees and the kitchen garden with its greenhouse. Species and placing follow the renders in `Garden/`. This overlay is not in the GLB/OBJ exports.
 - Preset views: overview, top (plan), street, driveway and back yard.
 - **Look around** lets you drag to look up or down from the current camera position and use the wheel to move forward or backward. Turn it off to return to orbit, pan and zoom controls.
